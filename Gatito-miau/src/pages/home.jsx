@@ -8,7 +8,7 @@ const HomePage = ({ cats, filter, setFilter, limit, setLimit, loading, error }) 
 
   return (
     <main className="home-container">
-      <h1>¡Encuentra Gatos unicos! ✨</h1>
+      <h1>¡Encuentra Gatos unicos! </h1>
 
 
       <div className="top-controls">
