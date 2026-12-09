@@ -1,10 +1,26 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router';
 
+
+const palabrasMichi = [
+  "dormilon",
+  "travesura",
+  "nube",
+  "bigotes",
+  "chispita",
+  "sombra",
+  "miel",
+  "pelusa",
+  "canela",
+  "duende",
+];
+
+
 function CatDetail() {
   const { id } = useParams();
   const [cat, setCat] = useState(null);
   const [loading, setLoading] = useState(true);
+
 
   useEffect(() => {
     fetch(`https://cataas.com/cat/${id}?json=true`)
@@ -16,14 +32,22 @@ function CatDetail() {
       .catch(() => setLoading(false));
   }, [id]);
 
+
   if (loading) {
     return <p style={{ textAlign: 'center', marginTop: '2rem' }}>Cargando michi... 🐾</p>;
   }
 
+
+  const palabra =
+    cat?.tags?.[0] ||
+    palabrasMichi[(id?.charCodeAt(0) || 0) % palabrasMichi.length];
+
+
   return (
     <div style={{ textAlign: 'center', padding: '2rem' }}>
       <h2>✨ Detalles del Michi ✨</h2>
-      
+
+
       <img
         src={`https://cataas.com/cat/${id}`}
         alt="Gatito kawaii"
@@ -36,8 +60,9 @@ function CatDetail() {
         }}
       />
 
+
       <div style={{ marginBottom: '1.5rem' }}>
-        <p><strong>ID del michi:</strong> {id}</p>
+        <p><strong>Nombre:</strong> {palabra}</p>
         {cat?.tags?.length > 0 && (
           <p>
             <strong>Etiquetas:</strong>{' '}
@@ -46,9 +71,11 @@ function CatDetail() {
         )}
       </div>
 
+
       <Link to="/" className="btn-kawaii">⬅ Volver al inicio 🏠</Link>
     </div>
   );
 }
+
 
 export default CatDetail;

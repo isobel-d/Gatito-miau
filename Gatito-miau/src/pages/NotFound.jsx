@@ -17,8 +17,9 @@ const styles = {
     container:{
         textAlign: 'center',
         padding: '80px 20px',
-        color: '#fff'
+        color: '#100101'
     },
+
     title: {
         fontSize: '72px',
         marginBottom: '20px'

@@ -1,8 +1,22 @@
 import { Link } from "react-router";
 
 
+const PALABRAS_MICHI = [
+  "Dormilon",
+  "Travesura",
+  "Nube",
+  "Bigotes",
+  "Chispita",
+  "Sombra",
+  "Miel",
+  " Pelusa",
+  "Canela",
+  "Duende",
+];
+
+
 const HomePage = ({ cats, filter, setFilter, limit, setLimit, loading, error }) => {
-  if (loading) return <h2 className="status-message">Cargando michis... 🐾</h2>;
+  if (loading) return <h2 className="status-message">Cargando gatitos... 🐾</h2>;
   if (error) return <h2 className="status-message error">Error: {error} 😿</h2>;
 
 
@@ -20,7 +34,8 @@ const HomePage = ({ cats, filter, setFilter, limit, setLimit, loading, error }) 
             onChange={(e) => setFilter(e.target.value)}
           />
         </div>
-        
+
+
         <div className="controls">
           <label>Cantidad a mostrar:</label>
           <select value={limit} onChange={(e) => setLimit(Number(e.target.value))}>
@@ -32,22 +47,29 @@ const HomePage = ({ cats, filter, setFilter, limit, setLimit, loading, error }) 
       </div>
 
 
-
       {/* Reemplazamos el coin-card por cat-card */}
       <div className="grid">
-        {cats.map((cat) => (
-          <div key={cat.id} className="cat-card">
-            <img
-              src={`https://cataas.com/cat/${cat.id}`}
-              alt="Michi hermoso"
-              className="cat-image"
-            />
-            <div className="cat-header">
-              <h3>Michi #{cat.id?.slice(0, 4)}</h3>
+        {cats.map((cat, index) => {
+          const palabra =
+            cat.tags?.[0] ||
+            PALABRAS_MICHI[index % PALABRAS_MICHI.length] ||
+            cat.id?.slice(0, 4);
+
+
+          return (
+            <div key={cat.id} className="cat-card">
+              <img
+                src={`https://cataas.com/cat/${cat.id}`}
+                alt={`Michi ${palabra}`}
+                className="cat-image"
+              />
+              <div className="cat-header">
+                <h3>Michi #{palabra}</h3>
+              </div>
+              <Link to={`/gato/${cat.id}`} className="btn-kawaii">Ver detalles 🎀</Link>
             </div>
-            <Link to={`/gato/${cat.id}`} className="btn-kawaii">Ver detalles 🎀</Link>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </main>
   );
